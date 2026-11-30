@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2025 LibreCode coop and contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
 workflows:
   test:
     name: Test
@@ -10,15 +12,17 @@ workflows:
       branch_patterns:
         - pattern: main
           include: true
-          source: true
+          source: false
       cancel_previous_builds: true
     cache:
       cache_paths:
-        - $CM_BUILD_DIR/node_modules
+        - $HOME/.npm
     scripts:
       - name: Install dependencies
         script: |
+          set -e
           npm ci
-      - name: Run checks
+      - name: Build
         script: |
+          set -e
           npm run build
