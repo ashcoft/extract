@@ -1,0 +1,7 @@
+version: v1.2.0
+# Exclude npm's internal dependencies from scanning. npm bundles its own
+# copies of tar, glob, minimatch, etc. which cannot be updated via
+# package.json overrides. These vulnerabilities are in npm's own
+# bundled dependencies, not in the project's direct dependencies.
+exclude:
+  - "node_modules/npm/**"
