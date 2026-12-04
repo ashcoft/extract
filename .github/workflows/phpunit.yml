@@ -64,10 +64,10 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: matrix.php-versions == '8.3'
-        # Pin to a specific release instead of the moving @v5 tag for supply
+        # Pin to a full commit SHA instead of a version tag for supply
         # chain stability. Upload failures do not fail the CI run so a missing
         # CODECOV_TOKEN or temporary Codecov outage never blocks a merge.
-        uses: codecov/codecov-action@v5.0.0
+        uses: codecov/codecov-action@968872560f81e7bdde9272853e65f2507c0eca7c
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.xml
