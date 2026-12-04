@@ -60,11 +60,14 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: matrix.php-versions == '8.3'
-        uses: codecov/codecov-action@v5
+        # Pin to a specific release instead of the moving @v5 tag for supply
+        # chain stability. Upload failures do not fail the CI run so a missing
+        # CODECOV_TOKEN or temporary Codecov outage never blocks a merge.
+        uses: codecov/codecov-action@v5.0.0
         with:
-            token: ${{ secrets.CODECOV_TOKEN }}
-            files: coverage.xml
-            fail_ci_if_error: false
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: coverage.xml
+          fail_ci_if_error: false
 
   summary:
     permissions:
