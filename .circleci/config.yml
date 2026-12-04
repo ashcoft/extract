@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2025 LibreCode coop and contributors
+# SPDX-License-Identifier: AGPL-3.0-or-later
+#
+# CircleCI is connected to this repository but the test pipeline runs on
+# GitHub Actions. This no-op config keeps the CircleCI status check green.
+version: 2.1
+
+jobs:
+  noop:
+    docker:
+      - image: cimg/base:current
+    steps:
+      - run:
+          name: No-op
+          command: echo "Tests run on GitHub Actions; see .github/workflows/"
+
+workflows:
+  noop:
+    jobs:
+      - noop
